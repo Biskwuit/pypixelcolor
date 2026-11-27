@@ -35,3 +35,26 @@ data:
 ```
 
 Pixel coordinates must fit your panel. Firmware support can vary by model.
+
+### Display media artwork
+
+```yaml
+action: ipixel_color.send_media_cover
+target:
+  entity_id: light.my_matrix
+data:
+  media_player: media_player.living_room
+  resize_method: crop
+```
+
+Use `fit` for black padding instead of cropping. The player must expose artwork
+through Home Assistant. This is a one-shot action; trigger it again on track
+changes if you want the picture to follow playback. Turn the matrix light on
+first if needed.
+
+The first action opens the Bluetooth connection and subsequent actions reuse it.
+A dropped connection is reopened on demand; a transport failure during an action
+gets one retry. After a matrix or Home Assistant restart, the next action connects
+again. Home Assistant restores its last assumed light state, but does not replay
+old display content or automatically power the panel back on. Reloading the
+integration or stopping Home Assistant closes the connection.

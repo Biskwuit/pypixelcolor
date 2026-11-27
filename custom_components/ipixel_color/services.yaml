@@ -42,3 +42,27 @@ set_pixel:
       description: Six-digit RGB hex color.
       selector:
         text:
+
+send_media_cover:
+  name: Send media cover
+  description: Display the current artwork from a Home Assistant media player.
+  target:
+    entity:
+      domain: light
+      integration: ipixel_color
+  fields:
+    media_player:
+      name: Media player
+      required: true
+      selector:
+        entity:
+          domain: media_player
+    resize_method:
+      name: Resize method
+      description: Crop to fill, or fit with black padding.
+      default: crop
+      selector:
+        select:
+          options:
+            - crop
+            - fit
