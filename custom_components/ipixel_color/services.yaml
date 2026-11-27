@@ -1,0 +1,44 @@
+send_text:
+  name: Send text
+  description: Display text on the matrix.
+  target:
+    entity:
+      integration: ipixel_color
+      domain: light
+  fields:
+    text:
+      required: true
+      selector:
+        text:
+    color:
+      description: Six-digit RGB hex color.
+      default: "ffffff"
+      selector:
+        text:
+set_pixel:
+  name: Set pixel
+  description: Change one pixel at a zero-based coordinate.
+  target:
+    entity:
+      integration: ipixel_color
+      domain: light
+  fields:
+    x:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    y:
+      required: true
+      selector:
+        number:
+          min: 0
+          max: 255
+          mode: box
+    color:
+      required: true
+      description: Six-digit RGB hex color.
+      selector:
+        text:
